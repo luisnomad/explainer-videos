@@ -151,6 +151,30 @@ To ensure natural-sounding voiceovers with edge-tts:
 
 **Rationale**: Edge-TTS reads Spanish text with Spanish phonetics. English words pronounced with Spanish sounds can sound awkward. Using phonetic spelling helps the TTS pronounce brand names correctly, while translating common terms makes the narration flow more naturally.
 
+### Script Optimization Guide
+
+For comprehensive guidance on writing TTS-optimized scripts, see **[OPTIMIZE-SCRIPTS.md](OPTIMIZE-SCRIPTS.md)**.
+
+This guide covers:
+- **Core principles** for writing scripts that sound natural when spoken
+- **Specific rules** for Spanish TTS (numbers, punctuation, accents)
+- **Common issues** and how to fix them (unnatural pauses, awkward phrasing)
+- **Before/after examples** showing optimization techniques
+- **Quality checklist** to review before generating voiceovers
+
+**Key recommendations:**
+1. **Write out ALL numbers** - Convert digits to Spanish words (1.200 → mil doscientos)
+2. **One idea per sentence** - Break long compound sentences (>25 words)
+3. **Remove ellipsis (...)** - Replace with proper punctuation (`:`, `.`, `,`)
+4. **Proper Spanish punctuation** - Always use ¿? for questions, ¡! for exclamations
+5. **Correct accents** - Verify all accented vowels (á, é, í, ó, ú)
+
+**When to optimize:**
+- Before generating voiceovers for a new project
+- When TTS output sounds unnatural or has awkward pauses
+- When numbers or percentages are mispronounced
+- When questions lack proper intonation
+
 ### Voice File Output
 Generated voice MP3 files are stored in:
 `public/[project-name]/voice/`
@@ -543,6 +567,7 @@ This project is designed to scale with independent compositions:
 
 ## Additional Documentation
 
+- **[OPTIMIZE-SCRIPTS.md](OPTIMIZE-SCRIPTS.md)** - Comprehensive guide for writing TTS-optimized scripts (numbers, punctuation, sentence structure)
 - **[generate-voiceovers.py](generate-voiceovers.py)** - Generic voice generation script (works with any project)
 - **[requirements.txt](requirements.txt)** - Project dependencies (edge-tts)
 - **[chatterbox-install-issues.md](chatterbox-install-issues.md)** - Archived: Why we switched from Chatterbox to edge-tts

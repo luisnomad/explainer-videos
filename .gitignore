@@ -29,6 +29,8 @@ venv/
 env/
 ENV/
 .venv
+.venv-*
+.venv-*/
 .conda/
 *.egg-info/
 .eggs/
