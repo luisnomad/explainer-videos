@@ -138,20 +138,49 @@ Ensure all Spanish accents are correct. TTS uses them for pronunciation.
 
 ### Rule 7: English Words in Spanish Text
 
-When English words appear in Spanish text, use phonetic Spanish spelling.
+When English words appear in Spanish text, use phonetic Spanish spelling when a translation would sound unnatural or forced. If a natural translation exists, use it, otherwise use the phonetic Spanish spelling.
 
 | ❌ English Spelling | ✅ Phonetic Spanish |
 |--------------------|---------------------|
-| Claude | Clod |
 | GitHub | Gítjab |
 | workflow | flujo de trabajo (translate) |
 | feature | funcionalidad (translate) |
 | startups | startaps |
 
+Some examples of words that shouldn't be translated:
+- Claude → Cláude
+- ChatGPT → ChatGPT
+- Perplexity → Perpléxity
+
 **When to translate vs. phoneticize:**
-- **Brand names/proper nouns:** Use phonetic Spanish (Claude → Clod)
+- **Brand names/proper nouns:** Use phonetic Spanish (Claude → Cláude)
 - **Common tech terms:** Translate if natural Spanish exists (feature → funcionalidad)
 - **Well-known borrowed words:** Use phonetic Spanish (startup → startap)
+
+
+### Rule 8: Add Natural Breathing Pauses
+
+TTS engines need explicit punctuation to create natural pauses. Long sentences without commas sound breathless and robotic.
+
+**The goal is natural-sounding speech, not choppy disconnected sentences.**
+
+| ❌ Breathless | ✅ Natural with Commas |
+|--------------|-------------------|
+| Incluso los medios tradicionales tienen líneas editoriales clarísimas que sesgan su cobertura hacia una corriente política concreta. | Incluso los medios tradicionales tienen líneas editoriales clarísimas, que sesgan su cobertura hacia una corriente política concreta. |
+| Es importante que entiendas que la desinformación no es un fenómeno nuevo sino algo que siempre ha existido. | Es importante que entiendas que la desinformación no es un fenómeno nuevo, sino algo que siempre ha existido. |
+| Las redes sociales no funcionan con dinero funcionan con atención. | Las redes sociales no funcionan con dinero, funcionan con atención. |
+
+**Key strategy:** 
+- **Use commas (,)** to add natural breathing pauses within sentences
+- **Only use periods (.)** when you genuinely want to end a thought and start a new one
+- Read it out loud: where would you naturally pause to breathe? Add a comma there
+- Avoid breaking sentences into fragments - maintain natural flow
+
+**Common places to add commas:**
+- Before conjunctions in compound sentences: "X, y Y" / "X, pero Y" / "X, porque Y"
+- After introductory phrases: "Ante este panorama, ¿qué puedes hacer?"
+- To separate items in a list: "inmigración, política, salud, seguridad"
+- Around clarifying phrases: "La desinformación, que siempre ha existido, ahora es más visible"
 
 ---
 

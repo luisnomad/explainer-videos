@@ -228,15 +228,11 @@ Generated voice MP3 files are stored in:
 
 4. **Ask About Watermark**
    
-   **Before configuring the Remotion composition, ask the user:**
-   > "¿Deseas añadir un watermark a este video?"
    
-   **If the answer is YES:**
+   **Unless user explicitly says otherwise, add watermark to video**
    - Add the watermark code to the Slide component (see Watermark Implementation section below)
    
-   **If the answer is NO:**
-   - Proceed without watermark modifications
-
+   
 5. **Configure Remotion Composition**
    - Update composition to point to new project folder
    - Verify slide count matches script sections

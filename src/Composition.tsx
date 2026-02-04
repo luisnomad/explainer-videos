@@ -24,12 +24,12 @@ const PasapalabraSlide: React.FC<PasapalabraSlideProps> = ({ slideNumber, voiceD
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const durationInFrames = voiceDuration * fps;
-  
+
   // Fade in duration: 0.5 seconds
   const fadeInDuration = 0.5 * fps;
   // Fade out duration: 0.5 seconds
   const fadeOutDuration = 0.5 * fps;
-  
+
   const opacity = interpolate(
     frame,
     [0, fadeInDuration, durationInFrames - fadeOutDuration, durationInFrames],
@@ -41,9 +41,9 @@ const PasapalabraSlide: React.FC<PasapalabraSlideProps> = ({ slideNumber, voiceD
     <AbsoluteFill>
       <Img
         src={staticFile(`pasapalabra/slides/${slideNumber}.png`)}
-        style={{ 
-          width: '100%', 
-          height: '100%', 
+        style={{
+          width: '100%',
+          height: '100%',
           objectFit: 'contain',
           opacity
         }}
@@ -211,12 +211,12 @@ const GenAISlide: React.FC<GenAISlideProps> = ({ slideNumber, voiceDuration }) =
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const durationInFrames = voiceDuration * fps;
-  
+
   // Fade in duration: 0.5 seconds
   const fadeInDuration = 0.5 * fps;
   // Fade out duration: 0.5 seconds
   const fadeOutDuration = 0.5 * fps;
-  
+
   const opacity = interpolate(
     frame,
     [0, fadeInDuration, durationInFrames - fadeOutDuration, durationInFrames],
@@ -228,9 +228,9 @@ const GenAISlide: React.FC<GenAISlideProps> = ({ slideNumber, voiceDuration }) =
     <AbsoluteFill>
       <Img
         src={staticFile(`gen-ai/slides/${slideNumber}.png`)}
-        style={{ 
-          width: '100%', 
-          height: '100%', 
+        style={{
+          width: '100%',
+          height: '100%',
           objectFit: 'contain',
           opacity
         }}
@@ -398,12 +398,12 @@ const AIDivideSlide: React.FC<AIDivideSlideProps> = ({ slideNumber, voiceDuratio
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const durationInFrames = voiceDuration * fps;
-  
+
   // Fade in duration: 0.5 seconds
   const fadeInDuration = 0.5 * fps;
   // Fade out duration: 0.5 seconds
   const fadeOutDuration = 0.5 * fps;
-  
+
   const opacity = interpolate(
     frame,
     [0, fadeInDuration, durationInFrames - fadeOutDuration, durationInFrames],
@@ -424,9 +424,9 @@ const AIDivideSlide: React.FC<AIDivideSlideProps> = ({ slideNumber, voiceDuratio
     <AbsoluteFill>
       <Img
         src={staticFile(`ai-divide/slides/${slideNumber}.png`)}
-        style={{ 
-          width: '100%', 
-          height: '100%', 
+        style={{
+          width: '100%',
+          height: '100%',
           objectFit: 'contain',
           opacity
         }}
@@ -607,12 +607,12 @@ const IAInteligenciaSlide: React.FC<IAInteligenciaSlideProps> = ({ slideNumber, 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const durationInFrames = voiceDuration * fps;
-  
+
   // Fade in duration: 0.5 seconds
   const fadeInDuration = 0.5 * fps;
   // Fade out duration: 0.5 seconds
   const fadeOutDuration = 0.5 * fps;
-  
+
   const opacity = interpolate(
     frame,
     [0, fadeInDuration, durationInFrames - fadeOutDuration, durationInFrames],
@@ -633,9 +633,9 @@ const IAInteligenciaSlide: React.FC<IAInteligenciaSlideProps> = ({ slideNumber, 
     <AbsoluteFill>
       <Img
         src={staticFile(`ia-inteligencia/slides/${slideNumber}.png`)}
-        style={{ 
-          width: '100%', 
-          height: '100%', 
+        style={{
+          width: '100%',
+          height: '100%',
           objectFit: 'contain',
           opacity
         }}
@@ -798,6 +798,216 @@ export const IAInteligenciaVideo: React.FC = () => {
 
       {/* Background music (loops and fades out) */}
       <IAInteligenciaBackgroundMusic
+        totalDuration={totalDuration}
+        fadeOutStart={fadeOutStart}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ============================================================================
+// DESINFORMACION VIDEO COMPONENTS
+// ============================================================================
+
+// Desinformacion: Slide with synchronized voice
+interface DesinformacionSlideProps {
+  slideNumber: number;
+  voiceDuration: number;
+}
+
+const DesinformacionSlide: React.FC<DesinformacionSlideProps> = ({ slideNumber, voiceDuration }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const durationInFrames = voiceDuration * fps;
+
+  // Fade in duration: 0.5 seconds
+  const fadeInDuration = 0.5 * fps;
+  // Fade out duration: 0.5 seconds
+  const fadeOutDuration = 0.5 * fps;
+
+  const opacity = interpolate(
+    frame,
+    [0, fadeInDuration, durationInFrames - fadeOutDuration, durationInFrames],
+    [0, 1, 1, 0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
+  // Watermark position rotates through corners
+  const cornerIndex = (slideNumber - 1) % 4;
+  const watermarkPosition = {
+    0: { top: -2, left: 20 },      // top-left
+    1: { top: -2, right: 20 },     // top-right
+    2: { bottom: 1, left: 20 },    // bottom-left
+    3: { bottom: 1, right: 20 },   // bottom-right
+  }[cornerIndex];
+
+  return (
+    <AbsoluteFill>
+      <Img
+        src={staticFile(`desinformacion/slides/${slideNumber}.png`)}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          opacity
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          ...watermarkPosition,
+          fontSize: 16,
+          fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+          fontWeight: 300,
+          color: 'white',
+          textShadow: '1px 1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8)',
+          opacity: opacity * 0.9,
+          zIndex: 10,
+        }}
+      >
+        @luisnomad
+      </div>
+      <Audio
+        src={staticFile(`desinformacion/voice/${slideNumber}.mp3`)}
+        volume={1}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// Desinformacion: Background music with looping and fade out
+interface DesinformacionBackgroundMusicProps {
+  totalDuration: number;
+  fadeOutStart: number;
+}
+
+const DesinformacionBackgroundMusic: React.FC<DesinformacionBackgroundMusicProps> = ({
+  totalDuration,
+  fadeOutStart,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Fade out volume in last 3 seconds
+  const volume = interpolate(
+    frame,
+    [fadeOutStart * fps, totalDuration * fps],
+    [0.08, 0], // Background music at 8% volume, fading to 0
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
+  return (
+    <Audio
+      src={staticFile('desinformacion/background-desinformacion.mp3')}
+      volume={volume}
+      loop
+    />
+  );
+};
+
+// Desinformacion: End screen with fade to black
+interface DesinformacionEndScreenProps {
+  duration: number;
+}
+
+const DesinformacionEndScreen: React.FC<DesinformacionEndScreenProps> = ({ duration }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Fade out in last 3 seconds (frames: duration-3 to duration)
+  const fadeStart = (duration - 3) * fps;
+  const fadeEnd = duration * fps;
+
+  const opacity = interpolate(frame, [fadeStart, fadeEnd], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <AbsoluteFill>
+      <Img
+        src={staticFile('end_screen.png')}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          opacity,
+        }}
+      />
+      {/* Black background that becomes visible as image fades */}
+      <AbsoluteFill
+        style={{
+          backgroundColor: 'black',
+          zIndex: -1,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// Desinformacion Video Composition
+export const DesinformacionVideo: React.FC = () => {
+  const { fps } = useVideoConfig();
+
+  // Voice durations in seconds (actual durations from generated MP3s)
+  const voiceDurations = useMemo(
+    () => [
+      52.06,  // Slide 1
+      67.01,  // Slide 2
+      67.90,  // Slide 3
+      72.94,  // Slide 4
+      75.10,  // Slide 5
+      79.54,  // Slide 6
+      88.61,  // Slide 7
+      52.01,  // Slide 8
+    ],
+    []
+  );
+
+  // Calculate frame positions for each slide
+  const slideFrameStarts = useMemo(() => {
+    const starts = [0];
+    for (let i = 0; i < voiceDurations.length - 1; i++) {
+      starts.push(starts[i] + voiceDurations[i] * fps);
+    }
+    return starts;
+  }, [voiceDurations, fps]);
+
+  // Total slides duration
+  const totalSlidesDuration = voiceDurations.reduce((sum, dur) => sum + dur, 0);
+
+  // End screen: 10 seconds
+  const endScreenDuration = 10;
+
+  // Total video duration
+  const totalDuration = totalSlidesDuration + endScreenDuration;
+
+  // Fade out starts 3 seconds before video ends
+  const fadeOutStart = totalDuration - 3;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: 'black' }}>
+      {/* Slides with synchronized voice */}
+      {voiceDurations.map((duration, index) => (
+        <Sequence
+          key={index}
+          from={slideFrameStarts[index]}
+          durationInFrames={duration * fps}
+        >
+          <DesinformacionSlide slideNumber={index + 1} voiceDuration={duration} />
+        </Sequence>
+      ))}
+
+      {/* End screen */}
+      <Sequence
+        from={totalSlidesDuration * fps}
+        durationInFrames={endScreenDuration * fps}
+      >
+        <DesinformacionEndScreen duration={endScreenDuration} />
+      </Sequence>
+
+      {/* Background music (loops and fades out) */}
+      <DesinformacionBackgroundMusic
         totalDuration={totalDuration}
         fadeOutStart={fadeOutStart}
       />
